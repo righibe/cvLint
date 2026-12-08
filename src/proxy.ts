@@ -41,7 +41,12 @@ export function proxy(request: NextRequest) {
   // Per-request nonces make HTML uncacheable by design.
   response.headers.set("Cache-Control", "private, no-store");
 
-  if (request.cookies.get(LOCALE_COOKIE)?.value !== first) {
+  // Only a document navigation may change the remembered locale. Router prefetches and
+  // RSC fetches for the other language can land after the switch and would undo it.
+  // Clients that do not send Sec-Fetch-Dest are treated as navigations.
+  const dest = request.headers.get("sec-fetch-dest");
+  const navigation = dest === null || dest === "document";
+  if (navigation && request.cookies.get(LOCALE_COOKIE)?.value !== first) {
     response.cookies.set(LOCALE_COOKIE, first, {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,

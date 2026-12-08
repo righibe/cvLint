@@ -19,8 +19,10 @@ export function LanguageSwitch({ locale, label, ariaLabel }: { locale: Locale; l
   const target: Locale = locale === "en" ? "pt" : "en";
   const rest = pathname.replace(/^\/(en|pt)(?=\/|$)/, "");
   return (
-    <Link className="lang-switch" href={`/${target}${rest}`} hrefLang={HTML_LANG[target]} lang={HTML_LANG[target]} aria-label={ariaLabel}>
+    // A plain anchor on purpose: switching language is a full navigation, which is what
+    // lets the proxy remember the choice.
+    <a className="lang-switch" href={`/${target}${rest}`} hrefLang={HTML_LANG[target]} lang={HTML_LANG[target]} aria-label={ariaLabel}>
       {label}
-    </Link>
+    </a>
   );
 }
