@@ -23,7 +23,7 @@
     "check": "npm run lint && npm run typecheck && npm run test"
   },
   "dependencies": {
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "next": "16.5.1",
     "pdfjs-dist": "6.3.289",
     "react": "19.3.0",
